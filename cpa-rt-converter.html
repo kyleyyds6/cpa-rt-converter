@@ -1,0 +1,1668 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; style-src 'unsafe-inline' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; img-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; font-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; media-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; worker-src blob:; connect-src blob: data:; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>CPA RT Converter</title>
+<style>:root{color-scheme:light dark;background:light-dark(rgb(255 255 255), rgb(24 24 24))}html,body{margin:0}body{box-sizing:border-box;padding:1rem;background:inherit}iframe{display:block;width:100%;max-width:736px;height:700px;margin:0 auto;border:0}</style>
+</head>
+<body>
+<iframe sandbox="allow-scripts allow-downloads" referrerpolicy="no-referrer" title="CPA RT Converter" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;meta name=&quot;referrer&quot; content=&quot;no-referrer&quot;&gt;
+&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; script-src &#x27;unsafe-inline&#x27; &#x27;unsafe-eval&#x27; &#x27;wasm-unsafe-eval&#x27; blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; style-src &#x27;unsafe-inline&#x27; blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; img-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; font-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; media-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; worker-src blob:; connect-src blob: data:; frame-src &#x27;none&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;&quot;&gt;
+&lt;title&gt;CPA RT Converter&lt;/title&gt;
+&lt;style&gt;:root {
+  color-scheme: light dark;
+  background-color: var(--background) !important;
+
+  /* Agent-facing contract; keep in sync with SKILL.md. */
+  --background: light-dark(rgb(255 255 255), rgb(24 24 24));
+  --foreground: light-dark(rgb(26 28 31), rgb(255 255 255));
+  --card: color-mix(in oklab, var(--foreground) 5%, transparent);
+  --card-foreground: var(--foreground);
+  --popover: light-dark(rgb(255 255 255), rgb(45 45 45));
+  --popover-foreground: var(--foreground);
+  --primary: light-dark(rgb(51 156 255), rgb(131 195 255));
+  --primary-foreground: light-dark(rgb(255 255 255), rgb(13 13 13));
+  --secondary: light-dark(rgb(255 255 255 / 96%), rgb(54 54 54 / 96%));
+  --secondary-foreground: var(--foreground);
+  --muted: color-mix(in srgb, var(--foreground) 10%, transparent);
+  --muted-foreground: light-dark(
+    rgb(26 28 31 / 49.4%),
+    rgb(255 255 255 / 49.8%)
+  );
+  --accent: light-dark(rgb(229 242 255), rgb(13 39 63));
+  --accent-foreground: var(--primary);
+  --destructive: light-dark(rgb(226 85 7), rgb(255 133 73));
+  --border: light-dark(rgb(26 28 31 / 8%), rgb(255 255 255 / 8.2%));
+  --input: light-dark(
+    rgb(26 28 31 / 11.8%),
+    color-mix(in oklab, rgb(0 0 0) 10%, transparent)
+  );
+  --ring: light-dark(rgb(51 156 255), rgb(131 195 255 / 76%));
+  --font-size-base: 14px;
+  --viz-series-1: var(--primary);
+  --viz-series-2: light-dark(rgb(243 136 59), rgb(245 154 86));
+  --viz-series-3: light-dark(rgb(93 201 119), rgb(116 213 139));
+  --viz-series-4: light-dark(rgb(235 119 177), rgb(240 143 192));
+  --viz-series-5: light-dark(rgb(155 121 236), rgb(170 145 239));
+  --viz-series-6: light-dark(rgb(58 185 177), rgb(90 203 194));
+
+  /* Internal implementation variables; not part of the agent contract. */
+  --font-sans: -apple-system, system-ui, &quot;Segoe UI&quot;, sans-serif;
+  --font-mono:
+    ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, &quot;Liberation Mono&quot;,
+    monospace;
+  --font-size-normal: max(11px, var(--font-size-base));
+  --font-size-tooltip: calc(var(--font-size-base) - 1px);
+  --font-size-small: max(11px, calc(var(--font-size-base) - 2px));
+  --font-size-h1: calc(var(--font-size-normal) * 1.7142857143);
+  --font-size-h2: calc(var(--font-size-normal) * 1.4285714286);
+  --font-size-h3: calc(var(--font-size-normal) * 1.2857142857);
+  --font-weight-normal: 430;
+  --font-weight-medium: 500;
+  --line-height-normal: calc(var(--font-size-normal) * 1.5);
+  --line-height-tooltip: calc(var(--font-size-tooltip) * 1.4285714286);
+  --line-height-small: calc(var(--font-size-small) + 4px);
+  --radius: 12.5px;
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-2xl: calc(var(--radius) * 1.6);
+  --radius-full: 9999px;
+  --shadow-sm: 0 1px 2px -1px rgb(0 0 0 / 8%);
+  --checkmark-image: url(&quot;data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; viewBox=&#x27;0 0 17 17&#x27;%3E%3Cpath d=&#x27;M12.8961 3.64101C13.1297 3.41418 13.4984 3.37523 13.7779 3.56581C14.0571 3.75635 14.1554 4.11331 14.0299 4.41347L13.9615 4.53847L7.71151 13.7045C7.59411 13.8767 7.4063 13.9877 7.19881 14.0072C6.99136 14.0267 6.78564 13.9533 6.63826 13.806L2.88826 10.056L2.79842 9.9457C2.6192 9.67407 2.64927 9.30496 2.88826 9.06581C3.12738 8.82669 3.49647 8.79676 3.76815 8.97597L3.8785 9.06581L7.03084 12.2182L12.8053 3.74941L12.8961 3.64101Z&#x27;/%3E%3C/svg%3E&quot;);
+
+  /* Legacy aliases; not part of the current agent contract. */
+  --viz-bg: transparent;
+  --viz-panel: var(--card);
+  --viz-border: var(--border);
+  --viz-text: var(--foreground);
+  --viz-muted: var(--muted-foreground);
+  --viz-accent: var(--primary);
+  --viz-accent-text: var(--primary-foreground);
+  --viz-accent-bg: var(--accent);
+  --viz-font-size: var(--font-size-base);
+  --viz-warning: var(--destructive);
+  --color-background-primary: var(--background);
+  --color-text-primary: var(--foreground);
+  --color-border-secondary: var(--border);
+}
+
+:root[data-theme=&quot;light&quot;] {
+  color-scheme: light;
+}
+
+:root[data-theme=&quot;dark&quot;] {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html &gt; body {
+  margin: 0;
+  padding: 5px;
+  color: var(--foreground);
+  background: transparent !important;
+  font-family: var(--font-sans);
+  font-size: var(--font-size-normal);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-normal);
+}
+
+a {
+  color: color-mix(in srgb, var(--viz-accent) 80%, var(--viz-text) 20%);
+  cursor: pointer;
+  font-weight: var(--viz-font-weight-medium);
+  text-decoration: none;
+  text-underline-offset: 2px;
+}
+
+a:is(:hover, :focus-visible) {
+  text-decoration-line: underline;
+  text-decoration-style: dashed;
+  text-decoration-thickness: 0.5px;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  margin-block: 0;
+}
+
+h1 {
+  font-size: var(--font-size-h1);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.25;
+}
+
+h2 {
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.25;
+}
+
+h3,
+h4,
+h5,
+h6 {
+  font-size: var(--font-size-h3);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.3;
+}
+
+b,
+strong,
+th {
+  font-weight: var(--font-weight-medium);
+}
+
+code:not(pre code) {
+  display: inline;
+  padding: 1px 6px;
+  border-radius: var(--radius-sm);
+  corner-shape: superellipse(1.5);
+  background: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  overflow-wrap: anywhere;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  word-break: break-word;
+}
+
+#widget {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  padding: 0;
+  background: transparent !important;
+}
+
+.card {
+  min-width: 0;
+  padding: 12px;
+  overflow: hidden;
+  overflow-wrap: break-word;
+  border-radius: var(--radius-2xl);
+  corner-shape: superellipse(1.5);
+  color: var(--card-foreground);
+  background: var(--card);
+}
+
+#widget &gt; :not(.card) {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.tooltip {
+  position: fixed;
+  z-index: 50;
+  top: 0;
+  left: 0;
+  width: max-content;
+  max-width: min(
+    20rem,
+    var(--tooltip-available-width, calc(100vw - 10px)),
+    calc(100vw - 10px)
+  );
+  max-height: min(
+    var(--tooltip-available-height, calc(100vh - 10px)),
+    calc(100vh - 10px)
+  );
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  corner-shape: superellipse(1.5);
+  color: var(--popover-foreground);
+  background: var(--popover);
+  box-shadow: none;
+  font-size: var(--font-size-tooltip);
+  line-height: var(--line-height-tooltip);
+  overflow-wrap: break-word;
+  white-space: normal;
+  pointer-events: none;
+  user-select: none;
+}
+
+.viz-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(max(180px, 24%), 1fr));
+  gap: 10px;
+}
+
+.viz-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.viz-stat-value {
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.25;
+}
+
+.viz-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.viz-badge {
+  padding: 3px 8px;
+  border-radius: var(--radius-full);
+  color: var(--accent-foreground);
+  background: var(--accent);
+  font-weight: var(--font-weight-medium);
+}
+
+small,
+.text-small,
+.viz-badge {
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+}
+
+.text-muted {
+  color: var(--muted-foreground);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.viz-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.viz-controls &gt; .form-label {
+  display: grid;
+  min-width: min(100%, 260px);
+  flex: 1 1 280px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 2px 12px;
+  margin-bottom: 0;
+}
+
+.viz-controls &gt; .form-label &gt; :is(.form-control, .form-range, .form-select) {
+  grid-column: 1 / -1;
+}
+
+.btn,
+.form-check-input,
+.form-control,
+.form-range,
+.form-select {
+  font: inherit;
+}
+
+.btn {
+  appearance: button;
+  display: inline-flex;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  min-height: 28px;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0 8px;
+  -webkit-app-region: no-drag;
+  border: 1px solid var(--input);
+  border-radius: var(--radius-lg);
+  corner-shape: superellipse(1.5);
+  color: var(--secondary-foreground);
+  background: var(--secondary);
+  cursor: var(--cursor-interaction, pointer);
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+.btn:is(.btn-block, .viz-tile) {
+  inline-size: 100%;
+}
+
+.btn.viz-tile {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+a.btn {
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn:not(:disabled):hover {
+  background: color-mix(in srgb, var(--foreground) 6%, var(--secondary));
+}
+
+.btn-primary {
+  border-color: transparent;
+  color: var(--primary-foreground);
+  background: var(--foreground);
+  background-clip: padding-box;
+}
+
+.btn-primary .text-muted {
+  color: color-mix(in srgb, var(--primary-foreground) 50%, transparent);
+}
+
+.btn-primary:not(:disabled):hover {
+  background: color-mix(in srgb, var(--foreground) 80%, transparent);
+  background-clip: padding-box;
+}
+
+.btn-ghost {
+  border-color: transparent;
+  color: var(--muted-foreground);
+  background: transparent;
+}
+
+.btn-ghost:not(:disabled):hover {
+  color: var(--foreground);
+  background: color-mix(in srgb, var(--foreground) 6%, var(--secondary));
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+[data-lucide] {
+  stroke-width: 1.6;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--foreground);
+}
+
+.form-control {
+  display: block;
+  width: 100%;
+  min-height: 28px;
+  padding: 0 8px;
+  outline: none;
+  border: 1px solid var(--input);
+  border-radius: var(--radius-lg);
+  corner-shape: superellipse(1.5);
+  color: var(--foreground);
+  background: var(--secondary);
+}
+
+.form-control::placeholder {
+  color: var(--muted-foreground);
+}
+
+.form-control[type=&quot;file&quot;] {
+  padding: 0;
+  overflow: hidden;
+  cursor: var(--cursor-interaction, pointer);
+}
+
+.form-control[type=&quot;file&quot;]::file-selector-button {
+  min-height: 26px;
+  margin-right: 8px;
+  padding: 0 8px;
+  border: 0;
+  border-right: 1px solid var(--input);
+  color: var(--secondary-foreground);
+  background: var(--secondary);
+  cursor: inherit;
+  font: inherit;
+}
+
+.form-control[type=&quot;file&quot;]:not(:disabled):hover::file-selector-button {
+  background: color-mix(in srgb, var(--foreground) 6%, var(--secondary));
+}
+
+.form-control-color[type=&quot;color&quot;] {
+  width: 40px;
+  height: 28px;
+  padding: 3px;
+  cursor: var(--cursor-interaction, pointer);
+}
+
+.form-control-color[type=&quot;color&quot;]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.form-control-color[type=&quot;color&quot;]::-webkit-color-swatch {
+  border: 0;
+  border-radius: calc(var(--radius-lg) - 4px);
+  corner-shape: superellipse(1.5);
+}
+
+textarea.form-control {
+  height: auto;
+  min-height: 72px;
+  padding: 8px 10px;
+  resize: vertical;
+}
+
+.form-control:focus-visible {
+  border-color: var(--ring);
+  box-shadow: inset 0 0 0 1px var(--ring);
+}
+
+.form-control:disabled,
+.form-select:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.form-select {
+  appearance: none;
+  display: block;
+  width: 100%;
+  min-height: 28px;
+  margin: 0;
+  padding: 0 32px 0 8px;
+  outline: none;
+  border: 1px solid var(--input);
+  border-radius: var(--radius-lg);
+  corner-shape: superellipse(1.5);
+  color: var(--foreground);
+  background-color: var(--secondary);
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--muted-foreground) 50%),
+    linear-gradient(135deg, var(--muted-foreground) 50%, transparent 50%);
+  background-position:
+    calc(100% - 14px) 50%,
+    calc(100% - 10px) 50%;
+  background-repeat: no-repeat;
+  background-size: 4px 4px;
+  cursor: var(--cursor-interaction, default);
+}
+
+.form-select:not(:disabled):hover {
+  background-color: color-mix(in srgb, var(--foreground) 6%, var(--secondary));
+}
+
+.form-select:focus-visible {
+  border-color: var(--ring);
+  box-shadow: inset 0 0 0 1px var(--ring);
+}
+
+.form-check {
+  display: flex;
+  min-height: 20px;
+  align-items: center;
+  gap: 6px;
+}
+
+.form-check-input {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  margin: 0;
+  border: 1px solid var(--input);
+  color: var(--primary-foreground);
+  background-color: transparent;
+  cursor: var(--cursor-interaction, default);
+  transition:
+    background-color 150ms,
+    border-color 150ms,
+    box-shadow 150ms;
+}
+
+.form-check:not(.form-switch) .form-check-input[type=&quot;checkbox&quot;] {
+  border-color: var(--input);
+  border-radius: var(--radius-sm);
+  corner-shape: superellipse(1.5);
+  background-color: var(--secondary);
+  box-shadow: var(--shadow-sm);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input:not(:disabled):not(:checked):hover {
+  background-color: var(--card);
+}
+
+.form-check:not(.form-switch) .form-check-input[type=&quot;checkbox&quot;]:checked {
+  border-color: var(--primary);
+  background-color: var(--primary);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input[type=&quot;checkbox&quot;]:checked::before {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--primary-foreground);
+  content: &quot;&quot;;
+  mask: var(--checkmark-image) center / 12px 12px no-repeat;
+}
+
+.form-check-input[type=&quot;radio&quot;] {
+  width: 14px;
+  height: 14px;
+  border-radius: var(--radius-full);
+}
+
+.form-check-input[type=&quot;radio&quot;]:checked {
+  border: 2px solid var(--primary);
+  background:
+    radial-gradient(circle, var(--primary-foreground) 0 2.5px, transparent 3px),
+    var(--primary);
+}
+
+.form-check:not(.form-switch) .form-check-input:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.form-check:not(.form-switch) .form-check-input:disabled {
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.form-check:not(.form-switch) .form-check-input:disabled + .form-check-label {
+  cursor: not-allowed;
+}
+
+.form-switch .form-check-input:disabled,
+.form-switch .form-check-input:disabled + .form-check-label {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.form-check-label {
+  color: var(--foreground);
+  cursor: var(--cursor-interaction, default);
+}
+
+.form-switch .form-check-input {
+  position: relative;
+  width: 32px;
+  height: 20px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--muted);
+  box-shadow: none;
+  transition: background-color 200ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.form-switch .form-check-input::before {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  box-sizing: border-box;
+  border: 1px solid light-dark(var(--primary-foreground), var(--foreground));
+  border-radius: var(--radius-full);
+  background: light-dark(var(--primary-foreground), var(--foreground));
+  box-shadow: var(--shadow-sm);
+  content: &quot;&quot;;
+  transform: translate(2px, -50%);
+  transition: transform 200ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.form-switch .form-check-input:checked {
+  background: var(--primary);
+}
+
+.form-switch .form-check-input:checked::before {
+  transform: translate(14px, -50%);
+}
+
+.form-switch .form-check-input:focus-visible {
+  box-shadow: 0 0 0 2px var(--ring);
+}
+
+.form-range {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 28px;
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  outline: none;
+  border: 0;
+  accent-color: var(--primary);
+  background: linear-gradient(
+      color-mix(in srgb, var(--foreground) 7%, transparent),
+      color-mix(in srgb, var(--foreground) 7%, transparent)
+    )
+    center / 100% 2px no-repeat;
+}
+
+.form-range::-webkit-slider-runnable-track {
+  height: 28px;
+  background: transparent;
+}
+
+.form-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  background: light-dark(var(--primary-foreground), var(--foreground));
+}
+
+.form-range:focus-visible::-webkit-slider-thumb {
+  border-color: var(--ring);
+  box-shadow: inset 0 0 0 1px var(--ring);
+}
+
+.form-range::-moz-range-track {
+  height: 28px;
+  background: transparent;
+}
+
+.form-range::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  background: light-dark(var(--primary-foreground), var(--foreground));
+}
+
+.form-range:focus-visible::-moz-range-thumb {
+  border-color: var(--ring);
+  box-shadow: inset 0 0 0 1px var(--ring);
+}
+
+.form-range:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.btn:not(.btn-primary, .viz-tile):is(
+    [aria-pressed=&quot;true&quot;],
+    [aria-selected=&quot;true&quot;],
+    .is-selected
+  ) {
+  border-color: var(--primary);
+  color: var(--primary-foreground);
+  background: var(--primary);
+}
+
+.btn.viz-tile:is([aria-pressed=&quot;true&quot;], [aria-selected=&quot;true&quot;], .is-selected) {
+  border-color: var(--primary);
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+#widget &gt; svg {
+  width: 100%;
+}
+
+.text-warning,
+.text-destructive {
+  color: var(--destructive);
+}
+
+html&gt;body{padding:0}&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;section id=&quot;cpa-rt-converter&quot; class=&quot;cpa-tool&quot; aria-label=&quot;CPA Codex RT 转换器&quot;&gt;
+  &lt;style&gt;
+    #cpa-rt-converter {
+      display: grid;
+      gap: 16px;
+      width: 100%;
+      color: var(--foreground);
+    }
+
+    #cpa-rt-converter .cpa-heading,
+    #cpa-rt-converter .cpa-actions,
+    #cpa-rt-converter .cpa-preview-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    #cpa-rt-converter .cpa-input-group {
+      display: grid;
+      gap: 8px;
+    }
+
+    #cpa-rt-converter .cpa-file-field {
+      min-width: min(100%, 280px);
+      flex: 1 1 280px;
+    }
+
+    #cpa-rt-converter .cpa-status {
+      min-height: 1.5em;
+      margin: 0;
+    }
+
+    #cpa-rt-converter .cpa-preview[hidden] {
+      display: none;
+    }
+
+    #cpa-rt-converter .cpa-table-wrap {
+      width: 100%;
+      overflow-wrap: anywhere;
+    }
+
+    #cpa-rt-converter table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    #cpa-rt-converter th,
+    #cpa-rt-converter td {
+      padding: 9px 8px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+      overflow-wrap: anywhere;
+    }
+
+    #cpa-rt-converter th:first-child,
+    #cpa-rt-converter td:first-child {
+      width: 48%;
+    }
+
+    #cpa-rt-converter code {
+      word-break: break-all;
+    }
+
+    @media (max-width: 520px) {
+      #cpa-rt-converter .cpa-actions {
+        align-items: stretch;
+      }
+
+      #cpa-rt-converter .cpa-actions .btn {
+        width: 100%;
+      }
+
+      #cpa-rt-converter th:first-child,
+      #cpa-rt-converter td:first-child {
+        width: 58%;
+      }
+    }
+  &lt;/style&gt;
+
+  &lt;div class=&quot;cpa-heading&quot;&gt;
+    &lt;span class=&quot;viz-badge&quot;&gt;仅在本地浏览器处理&lt;/span&gt;
+    &lt;span class=&quot;text-small text-muted&quot;&gt;不会发起网络请求；生成的 ZIP 含敏感凭据&lt;/span&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;cpa-input-group&quot;&gt;
+    &lt;label class=&quot;form-label&quot; for=&quot;cpa-rt-input&quot;&gt;粘贴 RT，每行一个&lt;/label&gt;
+    &lt;textarea
+      id=&quot;cpa-rt-input&quot;
+      class=&quot;form-control&quot;
+      rows=&quot;12&quot;
+      spellcheck=&quot;false&quot;
+      autocomplete=&quot;off&quot;
+      autocapitalize=&quot;off&quot;
+      placeholder=&quot;rt_...&amp;#10;rt_...&amp;#10;&amp;#10;也支持 refresh_token=... 或包含 refresh_token 字段的 JSON&quot;
+    &gt;&lt;/textarea&gt;
+    &lt;span class=&quot;text-small text-muted&quot;&gt;空行、注释和重复 RT 会自动跳过；不会自动增删 RT 前缀。&lt;/span&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;viz-controls&quot;&gt;
+    &lt;label class=&quot;form-label cpa-file-field&quot; for=&quot;cpa-rt-file&quot;&gt;
+      或读取本地 TXT / JSON / CSV
+      &lt;input id=&quot;cpa-rt-file&quot; class=&quot;form-control&quot; type=&quot;file&quot; accept=&quot;.txt,.json,.csv,text/plain,application/json,text/csv&quot;&gt;
+    &lt;/label&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;viz-grid&quot; aria-label=&quot;解析结果&quot;&gt;
+    &lt;div class=&quot;card viz-stat&quot;&gt;
+      &lt;span class=&quot;text-muted&quot;&gt;唯一候选 RT&lt;/span&gt;
+      &lt;span id=&quot;cpa-valid-count&quot; class=&quot;viz-stat-value&quot;&gt;0&lt;/span&gt;
+      &lt;span id=&quot;cpa-source-mode&quot; class=&quot;text-small text-muted&quot;&gt;等待输入&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;card viz-stat&quot;&gt;
+      &lt;span class=&quot;text-muted&quot;&gt;重复项&lt;/span&gt;
+      &lt;span id=&quot;cpa-duplicate-count&quot; class=&quot;viz-stat-value&quot;&gt;0&lt;/span&gt;
+      &lt;span class=&quot;text-small text-muted&quot;&gt;按完整字符串精确去重&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;card viz-stat&quot;&gt;
+      &lt;span class=&quot;text-muted&quot;&gt;跳过项&lt;/span&gt;
+      &lt;span id=&quot;cpa-skipped-count&quot; class=&quot;viz-stat-value&quot;&gt;0&lt;/span&gt;
+      &lt;span id=&quot;cpa-skipped-detail&quot; class=&quot;text-small text-muted&quot;&gt;空行、注释或格式问题&lt;/span&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;p id=&quot;cpa-status&quot; class=&quot;cpa-status text-small text-muted&quot; aria-live=&quot;polite&quot;&gt;粘贴内容后会自动解析。&lt;/p&gt;
+
+  &lt;div class=&quot;cpa-actions&quot;&gt;
+    &lt;span class=&quot;text-small text-muted&quot;&gt;每个 RT 会生成一个独立的 &lt;code&gt;codex-rt-*.json&lt;/code&gt;。&lt;/span&gt;
+    &lt;button id=&quot;cpa-download&quot; class=&quot;btn btn-primary&quot; type=&quot;button&quot; disabled&gt;下载 CPA JSON ZIP&lt;/button&gt;
+  &lt;/div&gt;
+
+  &lt;section id=&quot;cpa-preview&quot; class=&quot;cpa-preview&quot; aria-label=&quot;输出预览&quot; hidden&gt;
+    &lt;div class=&quot;cpa-preview-heading&quot;&gt;
+      &lt;span&gt;输出预览&lt;/span&gt;
+      &lt;span id=&quot;cpa-preview-note&quot; class=&quot;text-small text-muted&quot;&gt;&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;cpa-table-wrap&quot;&gt;
+      &lt;table&gt;
+        &lt;thead&gt;
+          &lt;tr&gt;
+            &lt;th scope=&quot;col&quot;&gt;文件名&lt;/th&gt;
+            &lt;th scope=&quot;col&quot;&gt;已遮罩 RT&lt;/th&gt;
+          &lt;/tr&gt;
+        &lt;/thead&gt;
+        &lt;tbody id=&quot;cpa-preview-body&quot;&gt;&lt;/tbody&gt;
+      &lt;/table&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;script&gt;
+    (() =&gt; {
+      const root = document.getElementById(&#x27;cpa-rt-converter&#x27;);
+      if (!root || root.dataset.initialized === &#x27;true&#x27;) return;
+      root.dataset.initialized = &#x27;true&#x27;;
+
+      const input = root.querySelector(&#x27;#cpa-rt-input&#x27;);
+      const fileInput = root.querySelector(&#x27;#cpa-rt-file&#x27;);
+      const downloadButton = root.querySelector(&#x27;#cpa-download&#x27;);
+      const validCount = root.querySelector(&#x27;#cpa-valid-count&#x27;);
+      const duplicateCount = root.querySelector(&#x27;#cpa-duplicate-count&#x27;);
+      const skippedCount = root.querySelector(&#x27;#cpa-skipped-count&#x27;);
+      const sourceMode = root.querySelector(&#x27;#cpa-source-mode&#x27;);
+      const skippedDetail = root.querySelector(&#x27;#cpa-skipped-detail&#x27;);
+      const status = root.querySelector(&#x27;#cpa-status&#x27;);
+      const preview = root.querySelector(&#x27;#cpa-preview&#x27;);
+      const previewBody = root.querySelector(&#x27;#cpa-preview-body&#x27;);
+      const previewNote = root.querySelector(&#x27;#cpa-preview-note&#x27;);
+
+      const MAX_INPUT_CHARS = 2_000_000;
+      const MAX_TOKENS = 10_000;
+      const PREVIEW_LIMIT = 20;
+      const encoder = new TextEncoder();
+      const state = {
+        records: [],
+        duplicates: 0,
+        invalid: 0,
+        ignored: 0,
+        source: &#x27;等待输入&#x27;,
+      };
+
+      const crcTable = (() =&gt; {
+        const table = new Uint32Array(256);
+        for (let n = 0; n &lt; 256; n += 1) {
+          let c = n;
+          for (let k = 0; k &lt; 8; k += 1) {
+            c = (c &amp; 1) ? (0xedb88320 ^ (c &gt;&gt;&gt; 1)) : (c &gt;&gt;&gt; 1);
+          }
+          table[n] = c &gt;&gt;&gt; 0;
+        }
+        return table;
+      })();
+
+      function crc32(bytes) {
+        let crc = 0xffffffff;
+        for (let index = 0; index &lt; bytes.length; index += 1) {
+          crc = crcTable[(crc ^ bytes[index]) &amp; 0xff] ^ (crc &gt;&gt;&gt; 8);
+        }
+        return (crc ^ 0xffffffff) &gt;&gt;&gt; 0;
+      }
+
+      function fnv1a(bytes) {
+        let hash = 0x811c9dc5;
+        for (let index = 0; index &lt; bytes.length; index += 1) {
+          hash ^= bytes[index];
+          hash = Math.imul(hash, 0x01000193);
+        }
+        return hash &gt;&gt;&gt; 0;
+      }
+
+      function hex32(value) {
+        return (value &gt;&gt;&gt; 0).toString(16).padStart(8, &#x27;0&#x27;);
+      }
+
+      function stableFileName(token, usedNames) {
+        const bytes = encoder.encode(token);
+        const fingerprint = `${hex32(fnv1a(bytes))}${hex32(crc32(bytes))}`;
+        const base = `codex-rt-${fingerprint}`;
+        let name = `${base}.json`;
+        let suffix = 2;
+        while (usedNames.has(name)) {
+          name = `${base}-${suffix}.json`;
+          suffix += 1;
+        }
+        usedNames.add(name);
+        return name;
+      }
+
+      function stripOuterQuotes(value) {
+        let result = value.trim().replace(/[;,]+$/u, &#x27;&#x27;).trim();
+        const pairs = [
+          [&#x27;&quot;&#x27;, &#x27;&quot;&#x27;],
+          [&quot;&#x27;&quot;, &quot;&#x27;&quot;],
+          [&#x27;`&#x27;, &#x27;`&#x27;],
+        ];
+        for (const [start, end] of pairs) {
+          if (result.length &gt;= 2 &amp;&amp; result.startsWith(start) &amp;&amp; result.endsWith(end)) {
+            result = result.slice(1, -1).trim();
+            break;
+          }
+        }
+        return result;
+      }
+
+      function validateTokenValue(rawValue) {
+        const value = stripOuterQuotes(String(rawValue ?? &#x27;&#x27;));
+        if (
+          value.length &lt; 16 ||
+          value.length &gt; 8192 ||
+          /\s/u.test(value) ||
+          /[\u0000-\u001f\u007f]/u.test(value)
+        ) {
+          return { kind: &#x27;invalid&#x27; };
+        }
+        return { kind: &#x27;token&#x27;, token: value };
+      }
+
+      function normalizeLineCandidate(rawLine) {
+        let value = rawLine.trim();
+        if (!value || value.startsWith(&#x27;#&#x27;) || value.startsWith(&#x27;//&#x27;)) {
+          return { kind: &#x27;ignored&#x27; };
+        }
+
+        if (value.startsWith(&#x27;{&#x27;) &amp;&amp; value.endsWith(&#x27;}&#x27;)) {
+          try {
+            const parsed = JSON.parse(value);
+            const token = parsed?.refresh_token ?? parsed?.refreshToken ?? parsed?.tokens?.refresh_token;
+            if (typeof token === &#x27;string&#x27;) value = token;
+          } catch (_) {
+            return { kind: &#x27;invalid&#x27; };
+          }
+        }
+
+        const keyValue = value.match(/^(?:refresh[_-]?token|refreshtoken|rt)\s*[:=]\s*(.+)$/iu);
+        if (keyValue) value = keyValue[1];
+
+        const labelSeparator = value.lastIndexOf(&#x27;----&#x27;);
+        if (labelSeparator &gt; 0 &amp;&amp; labelSeparator &lt; value.length - 4) {
+          value = value.slice(labelSeparator + 4);
+        }
+
+        return validateTokenValue(value);
+      }
+
+      function collectJsonRefreshTokens(value, output, seen, depth) {
+        if (depth &gt; 64 || output.length &gt;= MAX_TOKENS || value === null || value === undefined) return;
+        if (typeof value !== &#x27;object&#x27;) return;
+        if (seen.has(value)) return;
+        seen.add(value);
+
+        if (Array.isArray(value)) {
+          value.forEach((item) =&gt; collectJsonRefreshTokens(item, output, seen, depth + 1));
+          return;
+        }
+
+        Object.entries(value).forEach(([key, child]) =&gt; {
+          const normalizedKey = key.toLowerCase().replace(/[-_]/gu, &#x27;&#x27;);
+          if (normalizedKey === &#x27;refreshtoken&#x27; &amp;&amp; typeof child === &#x27;string&#x27;) {
+            output.push(child.trim());
+            return;
+          }
+          collectJsonRefreshTokens(child, output, seen, depth + 1);
+        });
+      }
+
+      function tryParseWholeJson(text) {
+        const trimmed = text.trim();
+        if (!trimmed || (!trimmed.startsWith(&#x27;{&#x27;) &amp;&amp; !trimmed.startsWith(&#x27;[&#x27;))) return null;
+        try {
+          const parsed = JSON.parse(trimmed);
+          const tokens = [];
+          collectJsonRefreshTokens(parsed, tokens, new WeakSet(), 0);
+          return tokens.length ? tokens : null;
+        } catch (_) {
+          return null;
+        }
+      }
+
+      function buildRecords(tokens) {
+        const seenTokens = new Set();
+        const usedNames = new Set();
+        const records = [];
+        let duplicates = 0;
+        let invalid = 0;
+
+        for (const rawToken of tokens) {
+          const normalized = validateTokenValue(rawToken);
+          if (normalized.kind !== &#x27;token&#x27;) {
+            invalid += 1;
+            continue;
+          }
+          if (seenTokens.has(normalized.token)) {
+            duplicates += 1;
+            continue;
+          }
+          if (records.length &gt;= MAX_TOKENS) {
+            invalid += 1;
+            continue;
+          }
+          seenTokens.add(normalized.token);
+          records.push({
+            token: normalized.token,
+            fileName: stableFileName(normalized.token, usedNames),
+          });
+        }
+        return { records, duplicates, invalid };
+      }
+
+      function parseInput(text) {
+        if (text.length &gt; MAX_INPUT_CHARS) {
+          return {
+            records: [],
+            duplicates: 0,
+            invalid: 1,
+            ignored: 0,
+            source: &#x27;输入过大&#x27;,
+            error: &#x27;输入超过 200 万字符，请拆分后再处理。&#x27;,
+          };
+        }
+
+        if (!text.trim()) {
+          return {
+            records: [],
+            duplicates: 0,
+            invalid: 0,
+            ignored: 0,
+            source: &#x27;等待输入&#x27;,
+            error: &#x27;&#x27;,
+          };
+        }
+
+        const jsonTokens = tryParseWholeJson(text);
+        if (jsonTokens) {
+          const built = buildRecords(jsonTokens);
+          return {
+            ...built,
+            ignored: 0,
+            source: &#x27;JSON 提取&#x27;,
+            error: &#x27;&#x27;,
+          };
+        }
+
+        let ignored = 0;
+        let invalid = 0;
+        const candidates = [];
+        const lines = text.split(/\r?\n/u);
+        lines.forEach((line) =&gt; {
+          const normalized = normalizeLineCandidate(line);
+          if (normalized.kind === &#x27;ignored&#x27;) {
+            ignored += 1;
+          } else if (normalized.kind === &#x27;invalid&#x27;) {
+            invalid += 1;
+          } else {
+            candidates.push(normalized.token);
+          }
+        });
+        const built = buildRecords(candidates);
+        return {
+          records: built.records,
+          duplicates: built.duplicates,
+          invalid: invalid + built.invalid,
+          ignored,
+          source: &#x27;逐行解析&#x27;,
+          error: &#x27;&#x27;,
+        };
+      }
+
+      function maskToken(token) {
+        if (token.length &lt;= 18) return `${token.slice(0, 4)}…${token.slice(-3)}`;
+        return `${token.slice(0, 8)}…${token.slice(-6)}`;
+      }
+
+      function renderPreview() {
+        previewBody.replaceChildren();
+        const shown = state.records.slice(0, PREVIEW_LIMIT);
+        shown.forEach((record) =&gt; {
+          const row = document.createElement(&#x27;tr&#x27;);
+          const fileCell = document.createElement(&#x27;td&#x27;);
+          const tokenCell = document.createElement(&#x27;td&#x27;);
+          const fileCode = document.createElement(&#x27;code&#x27;);
+          const tokenCode = document.createElement(&#x27;code&#x27;);
+          fileCode.textContent = record.fileName;
+          tokenCode.textContent = maskToken(record.token);
+          fileCell.appendChild(fileCode);
+          tokenCell.appendChild(tokenCode);
+          row.append(fileCell, tokenCell);
+          previewBody.appendChild(row);
+        });
+
+        preview.hidden = state.records.length === 0;
+        previewNote.textContent = state.records.length &gt; PREVIEW_LIMIT
+          ? `显示前 ${PREVIEW_LIMIT} 个，共 ${state.records.length} 个`
+          : `共 ${state.records.length} 个`;
+      }
+
+      function updateUi(result) {
+        state.records = result.records;
+        state.duplicates = result.duplicates;
+        state.invalid = result.invalid;
+        state.ignored = result.ignored;
+        state.source = result.source;
+
+        validCount.textContent = String(state.records.length);
+        duplicateCount.textContent = String(state.duplicates);
+        skippedCount.textContent = String(state.invalid + state.ignored);
+        sourceMode.textContent = state.source;
+        skippedDetail.textContent = `${state.invalid} 个格式问题，${state.ignored} 个空行或注释`;
+        downloadButton.disabled = state.records.length === 0;
+        renderPreview();
+
+        status.classList.toggle(&#x27;text-destructive&#x27;, Boolean(result.error));
+        status.classList.toggle(&#x27;text-muted&#x27;, !result.error);
+        if (result.error) {
+          status.textContent = result.error;
+        } else if (state.records.length &gt; 0) {
+          status.textContent = `已准备 ${state.records.length} 个 CPA Codex 凭证文件；下载前请确认来源可信。`;
+        } else {
+          status.textContent = input.value.trim() ? &#x27;没有识别到可用的 RT 候选。&#x27; : &#x27;粘贴内容后会自动解析。&#x27;;
+        }
+      }
+
+      function notifyHostSize() {
+        if (window.parent === window) return;
+        window.requestAnimationFrame(() =&gt; {
+          const height = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
+          window.parent.postMessage({ type: &#x27;cpa-rt-converter-size&#x27;, height }, &#x27;*&#x27;);
+        });
+      }
+
+      let parseTimer = 0;
+      function scheduleParse() {
+        window.clearTimeout(parseTimer);
+        parseTimer = window.setTimeout(() =&gt; updateUi(parseInput(input.value)), 120);
+      }
+
+      function uint16(value) {
+        const bytes = new Uint8Array(2);
+        new DataView(bytes.buffer).setUint16(0, value, true);
+        return bytes;
+      }
+
+      function uint32(value) {
+        const bytes = new Uint8Array(4);
+        new DataView(bytes.buffer).setUint32(0, value &gt;&gt;&gt; 0, true);
+        return bytes;
+      }
+
+      function concatBytes(parts) {
+        const total = parts.reduce((sum, part) =&gt; sum + part.length, 0);
+        const result = new Uint8Array(total);
+        let offset = 0;
+        parts.forEach((part) =&gt; {
+          result.set(part, offset);
+          offset += part.length;
+        });
+        return result;
+      }
+
+      function dosDateTime(date) {
+        const year = Math.max(1980, date.getFullYear());
+        const dosTime = ((date.getHours() &amp; 0x1f) &lt;&lt; 11) |
+          ((date.getMinutes() &amp; 0x3f) &lt;&lt; 5) |
+          ((Math.floor(date.getSeconds() / 2)) &amp; 0x1f);
+        const dosDate = (((year - 1980) &amp; 0x7f) &lt;&lt; 9) |
+          (((date.getMonth() + 1) &amp; 0x0f) &lt;&lt; 5) |
+          (date.getDate() &amp; 0x1f);
+        return { dosTime, dosDate };
+      }
+
+      function buildStoredZip(entries) {
+        if (entries.length &gt; 65535) throw new Error(&#x27;ZIP 文件条目过多&#x27;);
+        const localParts = [];
+        const centralParts = [];
+        let localOffset = 0;
+        const stamp = dosDateTime(new Date());
+
+        entries.forEach((entry) =&gt; {
+          const nameBytes = encoder.encode(entry.name);
+          const dataBytes = entry.data;
+          const checksum = crc32(dataBytes);
+          const flags = 0x0800;
+
+          const localHeader = concatBytes([
+            uint32(0x04034b50),
+            uint16(20),
+            uint16(flags),
+            uint16(0),
+            uint16(stamp.dosTime),
+            uint16(stamp.dosDate),
+            uint32(checksum),
+            uint32(dataBytes.length),
+            uint32(dataBytes.length),
+            uint16(nameBytes.length),
+            uint16(0),
+            nameBytes,
+          ]);
+          localParts.push(localHeader, dataBytes);
+
+          const centralHeader = concatBytes([
+            uint32(0x02014b50),
+            uint16(20),
+            uint16(20),
+            uint16(flags),
+            uint16(0),
+            uint16(stamp.dosTime),
+            uint16(stamp.dosDate),
+            uint32(checksum),
+            uint32(dataBytes.length),
+            uint32(dataBytes.length),
+            uint16(nameBytes.length),
+            uint16(0),
+            uint16(0),
+            uint16(0),
+            uint16(0),
+            uint32(0),
+            uint32(localOffset),
+            nameBytes,
+          ]);
+          centralParts.push(centralHeader);
+          localOffset += localHeader.length + dataBytes.length;
+        });
+
+        const localData = concatBytes(localParts);
+        const centralData = concatBytes(centralParts);
+        const endRecord = concatBytes([
+          uint32(0x06054b50),
+          uint16(0),
+          uint16(0),
+          uint16(entries.length),
+          uint16(entries.length),
+          uint32(centralData.length),
+          uint32(localData.length),
+          uint16(0),
+        ]);
+        return new Blob([localData, centralData, endRecord], { type: &#x27;application/zip&#x27; });
+      }
+
+      function timestampName() {
+        const now = new Date();
+        const pad = (value) =&gt; String(value).padStart(2, &#x27;0&#x27;);
+        return `${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}-${pad(now.getHours())}${pad(now.getMinutes())}${pad(now.getSeconds())}`;
+      }
+
+      function downloadZip() {
+        if (state.records.length === 0) return;
+        downloadButton.disabled = true;
+        downloadButton.textContent = &#x27;正在生成 ZIP…&#x27;;
+        status.classList.remove(&#x27;text-destructive&#x27;);
+
+        try {
+          const entries = state.records.map((record) =&gt; {
+            const payload = {
+              type: &#x27;codex&#x27;,
+              refresh_token: record.token,
+              expired: &#x27;1970-01-01T00:00:00Z&#x27;,
+            };
+            return {
+              name: record.fileName,
+              data: encoder.encode(`${JSON.stringify(payload, null, 2)}\n`),
+            };
+          });
+          const blob = buildStoredZip(entries);
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement(&#x27;a&#x27;);
+          link.href = url;
+          link.download = `cpa-codex-auth-${timestampName()}.zip`;
+          link.rel = &#x27;noopener&#x27;;
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+          window.setTimeout(() =&gt; URL.revokeObjectURL(url), 1000);
+          status.textContent = `已生成包含 ${entries.length} 个 JSON 的 ZIP。`;
+        } catch (error) {
+          status.classList.add(&#x27;text-destructive&#x27;);
+          status.textContent = error instanceof Error ? error.message : &#x27;生成 ZIP 失败。&#x27;;
+        } finally {
+          downloadButton.disabled = state.records.length === 0;
+          downloadButton.textContent = &#x27;下载 CPA JSON ZIP&#x27;;
+        }
+      }
+
+      input.addEventListener(&#x27;input&#x27;, scheduleParse);
+      fileInput.addEventListener(&#x27;change&#x27;, async () =&gt; {
+        const file = fileInput.files?.[0];
+        if (!file) return;
+        if (file.size &gt; MAX_INPUT_CHARS * 4) {
+          updateUi({
+            records: [],
+            duplicates: 0,
+            invalid: 1,
+            ignored: 0,
+            source: &#x27;文件过大&#x27;,
+            error: &#x27;文件过大，请拆分后再导入。&#x27;,
+          });
+          return;
+        }
+        try {
+          input.value = await file.text();
+          updateUi(parseInput(input.value));
+        } catch (_) {
+          updateUi({
+            records: [],
+            duplicates: 0,
+            invalid: 1,
+            ignored: 0,
+            source: &#x27;读取失败&#x27;,
+            error: &#x27;无法读取所选文件。&#x27;,
+          });
+        }
+      });
+      downloadButton.addEventListener(&#x27;click&#x27;, downloadZip);
+      if (typeof ResizeObserver === &#x27;function&#x27;) {
+        const resizeObserver = new ResizeObserver(notifyHostSize);
+        resizeObserver.observe(root);
+      }
+      window.addEventListener(&#x27;load&#x27;, notifyHostSize, { once: true });
+      updateUi(parseInput(&#x27;&#x27;));
+    })();
+  &lt;/script&gt;
+&lt;/section&gt;
+
+&lt;script src=&quot;https://unpkg.com/@floating-ui/core@1.7.3/dist/floating-ui.core.umd.min.js&quot;&gt;&lt;/script&gt;
+&lt;script src=&quot;https://unpkg.com/@floating-ui/dom@1.7.4/dist/floating-ui.dom.umd.min.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;
+(() =&gt; {
+  if (window.FloatingUIDOM == null) {
+    return;
+  }
+  const { autoUpdate, computePosition, flip, offset, shift, size } =
+    window.FloatingUIDOM;
+  const tooltipPlacements = new Set([&quot;top&quot;, &quot;right&quot;, &quot;bottom&quot;, &quot;left&quot;]);
+  const tooltipId = `codex-visualization-tooltip-${
+    window.crypto?.randomUUID?.() ?? Date.now().toString(36)
+  }`;
+  const tooltipGap = 5;
+  const hoverDelay = 700;
+  const skipDelay = 300;
+  let activeTrigger = null;
+  let pendingTrigger = null;
+  let tooltip = null;
+  let openTimeout = null;
+  let autoUpdateCleanup = null;
+  let positionRequest = 0;
+  let skipDelayUntil = 0;
+
+  const getTrigger = (target) =&gt;
+    target?.nodeType === Node.ELEMENT_NODE
+      ? target.closest(&quot;[data-tooltip]&quot;)
+      : null;
+  const containsTarget = (trigger, target) =&gt;
+    target?.nodeType != null &amp;&amp; trigger.contains(target);
+  const getContent = (trigger) =&gt;
+    trigger.getAttribute(&quot;data-tooltip&quot;)?.trim() ?? &quot;&quot;;
+  const getPlacement = (trigger) =&gt; {
+    const placement = trigger.getAttribute(&quot;data-tooltip-placement&quot;);
+    return tooltipPlacements.has(placement) ? placement : &quot;top&quot;;
+  };
+  const getTooltip = () =&gt; {
+    if (tooltip == null) {
+      tooltip = document.createElement(&quot;div&quot;);
+      tooltip.id = tooltipId;
+      tooltip.className = &quot;tooltip&quot;;
+      tooltip.setAttribute(&quot;role&quot;, &quot;tooltip&quot;);
+    }
+    return tooltip;
+  };
+  const setDescribedBy = (trigger, described) =&gt; {
+    const ids = new Set(
+      (trigger.getAttribute(&quot;aria-describedby&quot;) ?? &quot;&quot;)
+        .split(/\s+/)
+        .filter(Boolean),
+    );
+    if (described) {
+      ids.add(tooltipId);
+    } else {
+      ids.delete(tooltipId);
+    }
+    if (ids.size === 0) {
+      trigger.removeAttribute(&quot;aria-describedby&quot;);
+    } else {
+      trigger.setAttribute(&quot;aria-describedby&quot;, [...ids].join(&quot; &quot;));
+    }
+  };
+  const clearOpenTimeout = () =&gt; {
+    if (openTimeout != null) {
+      window.clearTimeout(openTimeout);
+      openTimeout = null;
+    }
+    pendingTrigger = null;
+  };
+  const closeTooltip = (activateSkipDelay = true) =&gt; {
+    clearOpenTimeout();
+    positionRequest += 1;
+    autoUpdateCleanup?.();
+    autoUpdateCleanup = null;
+    if (activeTrigger == null) {
+      return;
+    }
+    setDescribedBy(activeTrigger, false);
+    activeTrigger = null;
+    tooltip?.remove();
+    if (activateSkipDelay) {
+      skipDelayUntil = Date.now() + skipDelay;
+    }
+  };
+  const updatePosition = (trigger, floating) =&gt; {
+    const request = ++positionRequest;
+    void computePosition(trigger, floating, {
+      middleware: [
+        offset(tooltipGap),
+        flip({ padding: tooltipGap }),
+        shift({ padding: tooltipGap }),
+        size({
+          padding: tooltipGap,
+          apply({ availableHeight, availableWidth, elements }) {
+            elements.floating.style.setProperty(
+              &quot;--tooltip-available-width&quot;,
+              `${Math.max(0, availableWidth)}px`,
+            );
+            elements.floating.style.setProperty(
+              &quot;--tooltip-available-height&quot;,
+              `${Math.max(0, availableHeight)}px`,
+            );
+          },
+        }),
+      ],
+      placement: getPlacement(trigger),
+      strategy: &quot;fixed&quot;,
+    })
+      .then(({ x, y }) =&gt; {
+        if (activeTrigger !== trigger || request !== positionRequest) {
+          return;
+        }
+        const scale = window.devicePixelRatio || 1;
+        floating.style.transform = `translate(${Math.round(x * scale) / scale}px, ${Math.round(y * scale) / scale}px)`;
+        floating.style.visibility = &quot;visible&quot;;
+      })
+      .catch(() =&gt; {
+        if (activeTrigger === trigger &amp;&amp; request === positionRequest) {
+          closeTooltip(false);
+        }
+      });
+  };
+  const openTooltip = (trigger) =&gt; {
+    const content = getContent(trigger);
+    if (!trigger.isConnected || content.length === 0) {
+      return;
+    }
+    clearOpenTimeout();
+    if (activeTrigger === trigger) {
+      return;
+    }
+    closeTooltip();
+    const floating = getTooltip();
+    floating.textContent = content;
+    floating.style.visibility = &quot;hidden&quot;;
+    floating.style.transform = &quot;translate(0, 0)&quot;;
+    document.body.appendChild(floating);
+    activeTrigger = trigger;
+    setDescribedBy(trigger, true);
+    autoUpdateCleanup = autoUpdate(trigger, floating, () =&gt; {
+      updatePosition(trigger, floating);
+    });
+  };
+  const requestOpen = (trigger, immediate = false) =&gt; {
+    if (
+      getContent(trigger).length === 0 ||
+      activeTrigger === trigger ||
+      pendingTrigger === trigger
+    ) {
+      return;
+    }
+    clearOpenTimeout();
+    pendingTrigger = trigger;
+    const delay =
+      immediate || activeTrigger != null || Date.now() &lt; skipDelayUntil
+        ? 0
+        : hoverDelay;
+    if (delay === 0) {
+      openTooltip(trigger);
+      return;
+    }
+    openTimeout = window.setTimeout(() =&gt; {
+      openTimeout = null;
+      pendingTrigger = null;
+      openTooltip(trigger);
+    }, delay);
+  };
+  const handlePointerOpen = (event) =&gt; {
+    if (event.pointerType === &quot;touch&quot;) {
+      return;
+    }
+    const trigger = getTrigger(event.target);
+    if (trigger == null || containsTarget(trigger, event.relatedTarget)) {
+      return;
+    }
+    requestOpen(trigger);
+  };
+  const handleLeave = (event) =&gt; {
+    const trigger = getTrigger(event.target);
+    if (trigger == null || containsTarget(trigger, event.relatedTarget)) {
+      return;
+    }
+    if (activeTrigger === trigger || pendingTrigger === trigger) {
+      closeTooltip();
+    }
+  };
+  const handleFocusIn = (event) =&gt; {
+    const trigger = getTrigger(event.target);
+    if (trigger?.matches(&quot;:focus-visible&quot;)) {
+      requestOpen(trigger, true);
+    }
+  };
+  const handleKeyDown = (event) =&gt; {
+    if (event.key === &quot;Escape&quot;) {
+      closeTooltip();
+    }
+  };
+  const handleContextMenu = (event) =&gt; {
+    const trigger = getTrigger(event.target);
+    if (activeTrigger === trigger || pendingTrigger === trigger) {
+      closeTooltip();
+    }
+  };
+  const destroy = () =&gt; {
+    closeTooltip(false);
+    document.removeEventListener(&quot;pointerover&quot;, handlePointerOpen);
+    document.removeEventListener(&quot;pointerout&quot;, handleLeave);
+    document.removeEventListener(&quot;focusin&quot;, handleFocusIn);
+    document.removeEventListener(&quot;focusout&quot;, handleLeave);
+    document.removeEventListener(&quot;keydown&quot;, handleKeyDown);
+    document.removeEventListener(&quot;contextmenu&quot;, handleContextMenu);
+    tooltip = null;
+  };
+
+  document.addEventListener(&quot;pointerover&quot;, handlePointerOpen);
+  document.addEventListener(&quot;pointerout&quot;, handleLeave);
+  document.addEventListener(&quot;focusin&quot;, handleFocusIn);
+  document.addEventListener(&quot;focusout&quot;, handleLeave);
+  document.addEventListener(&quot;keydown&quot;, handleKeyDown);
+  document.addEventListener(&quot;contextmenu&quot;, handleContextMenu);
+  window.addEventListener(&quot;pagehide&quot;, destroy, { once: true });
+})();
+&lt;/script&gt;
+&lt;script id=&quot;codex-visualization-lucide&quot; async src=&quot;https://unpkg.com/lucide@1.17.0/dist/umd/lucide.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;
+(() =&gt; {
+  const initialize = () =&gt; {
+    globalThis.lucide?.createIcons({ attrs: { width: 16, height: 16 } });
+  };
+  if (globalThis.lucide != null) {
+    initialize();
+    return;
+  }
+  document
+    .getElementById(&quot;codex-visualization-lucide&quot;)
+    ?.addEventListener(&quot;load&quot;, initialize, { once: true });
+})();
+&lt;/script&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe>
+<script>
+  (() => {
+    const frame = document.querySelector('iframe');
+    window.addEventListener('message', (event) => {
+      if (!frame || event.source !== frame.contentWindow || event.data?.type !== 'cpa-rt-converter-size') return;
+      const height = Number(event.data.height);
+      if (!Number.isFinite(height)) return;
+      frame.style.height = `${Math.max(420, Math.min(5000, Math.ceil(height)))}px`;
+    });
+  })();
+</script>
+</body>
+</html>
